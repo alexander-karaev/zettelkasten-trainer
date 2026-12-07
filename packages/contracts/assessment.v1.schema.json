@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "trainer.assessment/v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "assessment_id",
+    "attempt_id",
+    "concept_id",
+    "question_id",
+    "assessed_at",
+    "user_feedback_markdown",
+    "diagnosis",
+    "confidence",
+    "scheduling_signal",
+    "provenance"
+  ],
+  "properties": {
+    "schema": { "const": "trainer.assessment/v1" },
+    "assessment_id": { "type": "string" },
+    "attempt_id": { "type": "string" },
+    "concept_id": { "type": "string" },
+    "question_id": { "type": "string" },
+    "assessed_at": { "type": "string" },
+    "user_feedback_markdown": { "type": "string" },
+    "diagnosis": { "type": "object" },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "scheduling_signal": {
+      "type": "object",
+      "required": ["contract", "rating", "label"],
+      "properties": {
+        "contract": { "const": "trainer.fsrs-rating/v1" },
+        "rating": { "enum": [1, 2, 3, 4] },
+        "label": { "enum": ["Again", "Hard", "Good", "Easy"] }
+      }
+    },
+    "provenance": { "type": "object" }
+  }
+}
+

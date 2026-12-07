@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 620" role="img"
+     aria-label="Data flow from an org-roam folder into the trainer: two ingestion paths feed a sync endpoint, the server parses and stores roam nodes in both the Git learning repo and a SQLite projection, which then feeds roam-aware question generation and the Roam Viewer.">
+  <title>Org-roam to trainer data flow</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, Helvetica, Arial, sans-serif; fill: #222; }
+    .box { fill: #fff; stroke: #333; stroke-width: 1.5; rx: 8; }
+    .box-store { fill: #eef6ff; stroke: #2563eb; }
+    .label { font-size: 12.5px; }
+    .label-strong { font-size: 13px; font-weight: 600; }
+    .edge { stroke: #333; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    .edge-label { font-size: 11px; fill: #555; }
+  </style>
+
+  <rect width="1180" height="620" fill="#ffffff"/>
+  <text x="30" y="30" class="label-strong" font-size="17">Org-roam &#8594; zettelkasten-trainer: data flow</text>
+
+  <!-- A: org-roam folder -->
+  <rect class="box" x="20" y="60" width="240" height="80"/>
+  <text x="140" y="88" text-anchor="middle" class="label-strong">Your org-roam folder</text>
+  <text x="140" y="106" text-anchor="middle" class="label">(Emacs) .org files with</text>
+  <text x="140" y="122" text-anchor="middle" class="label">:ID: properties + [[id:...]] links</text>
+
+  <!-- B1: local daemon -->
+  <rect class="box" x="20" y="190" width="240" height="80"/>
+  <text x="140" y="214" text-anchor="middle" class="label-strong">Local sync daemon</text>
+  <text x="140" y="232" text-anchor="middle" class="label">roam_sync_watch.py</text>
+  <text x="140" y="248" text-anchor="middle" class="label">polls ~30s, sends changed files</text>
+
+  <!-- B2: browser import -->
+  <rect class="box" x="20" y="300" width="240" height="70"/>
+  <text x="140" y="326" text-anchor="middle" class="label-strong">Browser "Choose Folder"</text>
+  <text x="140" y="344" text-anchor="middle" class="label">manual, one-time import</text>
+
+  <!-- C: sync endpoint -->
+  <rect class="box" x="330" y="230" width="230" height="70"/>
+  <text x="445" y="256" text-anchor="middle" class="label-strong">POST /api/roam-nodes/sync</text>
+  <text x="445" y="274" text-anchor="middle" class="label">raw file path + content</text>
+
+  <!-- D: server parse -->
+  <rect class="box" x="630" y="230" width="230" height="70"/>
+  <text x="745" y="252" text-anchor="middle" class="label-strong">Server parses org-roam</text>
+  <text x="745" y="270" text-anchor="middle" class="label">ID / title / links</text>
+  <text x="745" y="286" text-anchor="middle" class="label">(org_metadata.py)</text>
+
+  <!-- E: git repo -->
+  <rect class="box box-store" x="630" y="380" width="230" height="80"/>
+  <text x="745" y="406" text-anchor="middle" class="label-strong">Git learning repo</text>
+  <text x="745" y="424" text-anchor="middle" class="label">roam_nodes/&lt;id&gt;.md</text>
+  <text x="745" y="440" text-anchor="middle" class="label">durable, committed</text>
+
+  <!-- F: sqlite projection -->
+  <rect class="box box-store" x="900" y="380" width="250" height="80"/>
+  <text x="1025" y="402" text-anchor="middle" class="label-strong">SQLite projection</text>
+  <text x="1025" y="420" text-anchor="middle" class="label">roam_nodes, roam_links,</text>
+  <text x="1025" y="436" text-anchor="middle" class="label">concept/question dependencies</text>
+
+  <!-- G: question generation -->
+  <rect class="box" x="630" y="510" width="230" height="80"/>
+  <text x="745" y="534" text-anchor="middle" class="label-strong">Question generation</text>
+  <text x="745" y="552" text-anchor="middle" class="label">adds connected-note context,</text>
+  <text x="745" y="568" text-anchor="middle" class="label">records which notes it used</text>
+
+  <!-- H: roam viewer -->
+  <rect class="box" x="900" y="510" width="250" height="80"/>
+  <text x="1025" y="534" text-anchor="middle" class="label-strong">Roam Viewer (web UI)</text>
+  <text x="1025" y="552" text-anchor="middle" class="label">browse a note and its graph</text>
+  <text x="1025" y="568" text-anchor="middle" class="label">of linked neighbors</text>
+
+  <!-- edges -->
+  <path class="edge" d="M140,140 L140,186"/>
+  <path class="edge" d="M140,140 C140,170 140,270 140,296"/>
+
+  <path class="edge" d="M260,224 C300,224 290,250 326,256"/>
+  <text x="275" y="212" class="edge-label">auto</text>
+
+  <path class="edge" d="M260,335 C300,335 300,280 326,268"/>
+  <text x="275" y="296" class="edge-label">manual</text>
+
+  <path class="edge" d="M560,265 L626,265"/>
+
+  <path class="edge" d="M745,300 L745,376"/>
+  <text x="755" y="340" class="edge-label">writes node file</text>
+
+  <path class="edge" d="M860,290 C920,310 980,340 1000,376"/>
+  <text x="900" y="330" class="edge-label">writes projection rows</text>
+
+  <path class="edge" d="M745,460 L745,506"/>
+  <text x="648" y="488" class="edge-label">reads linked neighbors</text>
+
+  <path class="edge" d="M1000,460 C990,480 970,495 955,506"/>
+  <text x="845" y="490" class="edge-label">reads node + graph</text>
+
+  <!-- caption -->
+  <text x="30" y="600" class="label" fill="#555">Two independent ingestion paths (daemon or manual folder import) feed one sync endpoint; the server is the only place org-roam syntax is parsed.</text>
+</svg>

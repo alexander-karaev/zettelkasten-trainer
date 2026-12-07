@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "trainer.schedule-decision/v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "decision_id",
+    "assessment_id",
+    "concept_id",
+    "scheduler",
+    "scheduler_config_revision",
+    "previous_state",
+    "next_state",
+    "next_due_at",
+    "decided_at"
+  ],
+  "properties": {
+    "schema": { "const": "trainer.schedule-decision/v1" },
+    "decision_id": { "type": "string" },
+    "assessment_id": { "type": "string" },
+    "concept_id": { "type": "string" },
+    "scheduler": { "type": "string" },
+    "scheduler_config_revision": { "type": "string" },
+    "previous_state": { "type": "object" },
+    "next_state": { "type": "object" },
+    "next_due_at": { "type": "string" },
+    "decided_at": { "type": "string" }
+  }
+}
+

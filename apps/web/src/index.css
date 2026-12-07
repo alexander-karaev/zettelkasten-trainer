@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 240 10% 12%;
+  --muted: 240 5% 96%;
+  --muted-foreground: 240 4% 46%;
+  --card: 0 0% 100%;
+  --card-foreground: 240 10% 12%;
+  --border: 240 6% 88%;
+  --input: 240 6% 88%;
+  --primary: 221 83% 53%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 240 5% 94%;
+  --secondary-foreground: 240 10% 12%;
+  --accent: 240 5% 94%;
+  --accent-foreground: 240 10% 12%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --ring: 221 83% 53%;
+  --radius: 0.6rem;
+
+  --grade-again: 0 72% 45%;
+  --grade-hard: 32 92% 45%;
+  --grade-good: 142 60% 33%;
+  --grade-easy: 221 70% 50%;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: 240 10% 8%;
+    --foreground: 0 0% 95%;
+    --muted: 240 6% 16%;
+    --muted-foreground: 240 5% 65%;
+    --card: 240 8% 11%;
+    --card-foreground: 0 0% 95%;
+    --border: 240 6% 22%;
+    --input: 240 6% 22%;
+    --primary: 217 91% 65%;
+    --primary-foreground: 240 10% 8%;
+    --secondary: 240 6% 18%;
+    --secondary-foreground: 0 0% 95%;
+    --accent: 240 6% 18%;
+    --accent-foreground: 0 0% 95%;
+    --destructive: 0 63% 55%;
+    --destructive-foreground: 0 0% 98%;
+    --ring: 217 91% 65%;
+
+    --grade-again: 0 70% 60%;
+    --grade-hard: 32 85% 58%;
+    --grade-good: 142 50% 50%;
+    --grade-easy: 217 80% 65%;
+  }
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-sans);
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Minimal spacing for markdown-rendered content -- Tailwind's reset strips default margins from
+   headings/paragraphs/lists, which otherwise makes rendered markdown run together illegibly. */
+.prose-trainer > :first-child {
+  margin-top: 0;
+}
+.prose-trainer > :last-child {
+  margin-bottom: 0;
+}
+.prose-trainer p,
+.prose-trainer ul,
+.prose-trainer ol,
+.prose-trainer blockquote,
+.prose-trainer pre,
+.prose-trainer table {
+  margin: 0.5em 0;
+}
+.prose-trainer h1,
+.prose-trainer h2,
+.prose-trainer h3,
+.prose-trainer h4,
+.prose-trainer h5,
+.prose-trainer h6 {
+  margin: 0.75em 0 0.35em;
+  font-weight: 600;
+}
+.prose-trainer ul,
+.prose-trainer ol {
+  padding-left: 1.4em;
+}
+.prose-trainer li {
+  margin: 0.15em 0;
+}
+.prose-trainer code {
+  background-color: hsl(var(--muted));
+  border-radius: 0.25em;
+  padding: 0.1em 0.35em;
+  font-size: 0.9em;
+}
+.prose-trainer pre {
+  background-color: hsl(var(--muted));
+  border-radius: 0.4em;
+  padding: 0.6em 0.8em;
+  overflow-x: auto;
+}
+.prose-trainer pre code {
+  background-color: transparent;
+  padding: 0;
+}
+.prose-trainer blockquote {
+  border-left: 3px solid hsl(var(--border));
+  padding-left: 0.75em;
+  color: hsl(var(--muted-foreground));
+}

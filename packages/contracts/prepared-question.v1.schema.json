@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "trainer.prepared-question/v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "question_id",
+    "primary_concept_id",
+    "secondary_concept_ids",
+    "user_question_markdown",
+    "hidden_reference_answer",
+    "hidden_rubric",
+    "tested_aspect",
+    "variation_type",
+    "source_revision",
+    "provenance",
+    "created_at"
+  ],
+  "properties": {
+    "schema": { "const": "trainer.prepared-question/v1" },
+    "question_id": { "type": "string" },
+    "primary_concept_id": { "type": "string" },
+    "secondary_concept_ids": { "type": "array", "items": { "type": "string" } },
+    "user_question_markdown": { "type": "string" },
+    "hidden_reference_answer": { "type": "string" },
+    "hidden_rubric": { "type": "string" },
+    "tested_aspect": { "type": "string" },
+    "variation_type": { "type": "string" },
+    "source_revision": { "type": "string" },
+    "provenance": { "type": "object" },
+    "created_at": { "type": "string" }
+  }
+}
+
